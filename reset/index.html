@@ -109,7 +109,10 @@ img,svg{display:block}
 .karte h2:focus{outline:none}
 .karte .dazu{margin-top:.4rem;font-size:.9375rem;line-height:1.45;color:var(--leise)}
 
-.ziele{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.625rem;margin-top:1rem}
+.anleitung{display:flex;align-items:center;gap:.4rem;margin-top:.45rem;color:var(--leise);font-size:.95rem;line-height:1.35}
+.anleitung__pfeil{display:inline-grid;place-items:center;flex:none;width:1.1rem;height:1.1rem}
+.anleitung__pfeil svg{width:1.1rem;height:1.1rem;fill:none;stroke:var(--rot);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ziele{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.625rem;margin-top:.75rem}
 .ziele li{display:grid;min-width:0}
 .ziel{display:flex;align-items:center;gap:.7rem;width:100%;min-width:0;min-height:4.4rem;padding:.7rem .75rem;border:1.5px solid var(--linie);border-radius:var(--r-mittel);background:var(--feld);font-weight:600;font-size:1rem;line-height:1.18;text-align:left;cursor:pointer;transition:transform .12s,border-color .15s,background-color .15s,box-shadow .15s,color .15s}
 .ziel__icon{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border-radius:.75rem;background:#fff;color:var(--rot);box-shadow:0 0 0 1px var(--linie);transition:background-color .15s,color .15s,box-shadow .15s}
@@ -389,13 +392,14 @@ img,svg{display:block}
         <!-- Schritt 1: die eine Frage -->
         <section class="schritt" id="schritt-1" aria-labelledby="h-1">
           <h2 id="h-1" tabindex="-1">Was willst du 2027 angehen?</h2>
-          <ul class="ziele">
+          <p class="anleitung" id="anleitung"><span class="anleitung__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.5v14M6 13l6 6 6-6"/></svg></span>Erst Ziel wählen, dann anmelden.</p>
+          <ul class="ziele" aria-describedby="anleitung">
             <li><button type="button" class="ziel" data-ziel="abnehmen" aria-pressed="false"><span class="ziel__icon"><svg class="icon"><use href="#i-waage"/></svg></span>Abnehmen</button></li>
             <li><button type="button" class="ziel" data-ziel="muskelaufbau" aria-pressed="false"><span class="ziel__icon"><svg class="icon"><use href="#i-hantel"/></svg></span>Muskeln aufbauen</button></li>
             <li><button type="button" class="ziel" data-ziel="fitter" aria-pressed="false"><span class="ziel__icon"><svg class="icon"><use href="#i-blitz"/></svg></span>Fitter werden</button></li>
-            <li><button type="button" class="ziel" data-ziel="unsicher" aria-pressed="false"><span class="ziel__icon"><svg class="icon"><use href="#i-frage"/></svg></span>Weiß ich noch nicht</button></li>
+            <li><button type="button" class="ziel" data-ziel="unsicher" aria-pressed="false"><span class="ziel__icon"><svg class="icon"><use href="#i-frage"/></svg></span>Noch unsicher</button></li>
           </ul>
-          <p class="unter-knopf" id="platz-hinweis">Tipp auf dein Ziel, danach trägst du dich ein. Es gibt 100 Plätze.</p>
+          <p class="unter-knopf" id="platz-hinweis">Eintritt frei, es gibt 100 Plätze.</p>
         </section>
 
         <!-- Schritt 2: Kontaktdaten -->
